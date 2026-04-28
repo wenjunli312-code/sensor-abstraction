@@ -32,6 +32,23 @@ install(DIRECTORY include/sensor_abstraction/
     DESTINATION include/sensor_abstraction
 )
 
+# CMake config for downstream find_package
+include(CMakePackageConfigHelpers)
+configure_package_config_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/sensor_abstractionConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/sensor-abstractionConfig.cmake
+    INSTALL_DESTINATION lib/cmake/sensor_abstraction
+)
+write_basic_package_version_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/sensor-abstractionConfigVersion.cmake
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+)
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/sensor-abstractionConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/sensor-abstractionConfigVersion.cmake
+    DESTINATION lib/cmake/sensor_abstraction
+)
 install(EXPORT sensor_abstraction_targets
     FILE sensor_abstractionTargets.cmake
     NAMESPACE sensor_abstraction::
