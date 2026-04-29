@@ -1,17 +1,10 @@
 #pragma once
 
+#include "image_data.h"
+#include "camera_frame.h"
 #include "sensor_base.h"
-#include <cstdint>
-#include <vector>
 
 namespace sensor_abstraction {
-
-struct ImageData {
-    uint32_t width  = 0;
-    uint32_t height = 0;
-    uint32_t channels = 3;       // e.g. RGB
-    std::vector<uint8_t> pixels; // row-major, size = width * height * channels
-};
 
 class CameraSensor : public SensorBase {
 public:
@@ -20,6 +13,9 @@ public:
     void update() override;
 
     const ImageData& getData() const { return image_; }
+
+    // Produce a CameraFrame from current sensor state
+    CameraFrame getFrame() const;
 
 private:
     ImageData image_;

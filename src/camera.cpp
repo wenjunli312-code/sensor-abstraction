@@ -23,4 +23,9 @@ void CameraSensor::update() {
     }
 }
 
-} // namespace sensor_abstraction
+CameraFrame CameraSensor::getFrame() const {
+    CameraFrame frame;
+    frame.image = image_;
+    frame.timestamp_ms = timestamp_ms_;
+    return frame;
+}
