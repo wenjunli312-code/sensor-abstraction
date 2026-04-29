@@ -25,4 +25,11 @@ void LidarSensor::update() {
     }
 }
 
+LidarFrame LidarSensor::getFrame() const {
+    LidarFrame frame;
+    frame.cloud = cloud_;
+    frame.timestamp_ms = timestamp_ms_;
+    return frame;
+}
+
 } // namespace sensor_abstraction
