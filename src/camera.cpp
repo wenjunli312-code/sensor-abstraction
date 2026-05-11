@@ -31,3 +31,5 @@ CameraFrame CameraSensor::getFrame() const {
 }
 
 } // namespace sensor_abstraction
+
+// Note: Updated for OpenBuilder compare test
